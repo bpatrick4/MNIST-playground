@@ -11,7 +11,7 @@ test_model = MLP()
 dashboard = DashboardTest(test_model)
 
 #load model weights
-test_model.load(f'weights\weights_mlp\e32\_781.25bpe_lr-0.002_sgd_t-50000_v-10000.npz')
+test_model.load(f'weights\weights_mlp\e16\sgd_batchsize-64.npz')
 
 #validate for accuracy on stored weights
 acc = test_model.validate(X_test_raw, Y_test_onehot) 
