@@ -99,10 +99,30 @@ class Sequential:
                     layer.W = params[0]
                     layer.b = params[1]
 
+# helper functions
+def accuracy(logits, labels):
+
+    preds = np.argmax(
+        logits,
+        axis=1
+    )
+
+    return np.mean(
+        preds == labels
+    )
+
+def confusion_matrix(y_true, y_pred, num_classes=10):
+
+    matrix = np.zeros((num_classes, num_classes), dtype=int)
+
+    for t, p in zip(y_true, y_pred):
+      matrix[t, p] += 1
+
+    return matrix
 
 # train
-def train_model(model, epochs, batch_size, optimizer, X_train, Y_train ):
-    # training
+def train_model(model, epochs, batch_size, optimizer, X_train, Y_train, X_val, Y_val):
+    
     criterion = SoftmaxCrossEntropy()
 
     for epoch in range(epochs):
@@ -146,30 +166,32 @@ def train_model(model, epochs, batch_size, optimizer, X_train, Y_train ):
             epoch_acc += acc
 
             num_batches += 1
+            print(f"Batch: {num_batches}")
 
         epoch_loss /= num_batches
         epoch_acc /= num_batches
 
+        val_acc = test_model(model, X_val, Y_val)[0] # validation step after training
+
         print(
             f"Epoch {epoch+1}/{epochs} | "
             f"Loss: {epoch_loss:.4f} | "
-            f"Acc: {epoch_acc:.4f}"
+            f"Train Acc: {epoch_acc:.4f} | "
+            f"Val Acc: {val_acc:.4f}"
         )
 
-# validate
-def accuracy(logits, labels):
+# test
+def test_model(model, X_test, Y_test):
 
-    preds = np.argmax(
-        logits,
-        axis=1
-    )
+    logits = model.forward(X_test)
+    acc = accuracy(logits, Y_test)
 
-    return np.mean(
-        preds == labels
-    )
+    #print('Test set accuracy:', acc)
+
+    return acc, logits
 
 # models
-mlp = Sequential(
+MLP = Sequential(
     Dense(784, 128),
     ReLU(),
 
@@ -181,44 +203,31 @@ mlp = Sequential(
     Dense(64, 10)
 )
 
-cnn = Sequential(
-    Conv2D(
-        1,
-        16,
-        kernel_size=3,
-        padding=1
-    ),
-
+CNN = Sequential(
+    Conv2D(1, 16, kernel_size=3, padding=1),
     ReLU(),
-
-    #MaxPool2D(2),
-
-    Conv2D(
-        16,
-        32,
-        kernel_size=3,
-        padding=1
-    ),
-
+    MaxPool2D(2),
+    
+    Conv2D(16, 32, kernel_size=3, padding=1),
     ReLU(),
-
-    #MaxPool2D(2),
-
+    MaxPool2D(2),
+    
     Flatten(),
-
+    
     Dense(32 * 7 * 7, 128),
     ReLU(),
-
+    
     Dense(128, 10)
 )
 
-cnn_advanced = Sequential(
-    Conv2D(1, 16, 3, padding=1),
+CNN_BN = Sequential(
+    Conv2D(1, 16, kernel_size=3, padding=1),
     BatchNorm2D(16),
     ReLU(),
+    Dropout(0.05),
     MaxPool2D(2),
 
-    Conv2D(16, 32, 3, padding=1),
+    Conv2D(16, 32, kernel_size=3, padding=1),
     BatchNorm2D(32),
     ReLU(),
     MaxPool2D(2),

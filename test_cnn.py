@@ -1,25 +1,24 @@
-from utils.dataset_utils import test_sets_cnn, dataset_inputs
-from models.models import CNN
-from dashboard.dashboard import DashboardTest
+import numpy as np
+from utils.dataset_utils import test_sets_cnn
+from models.models import test_model, confusion_matrix, CNN, CNN_BN
 
-#set datasets
-X_test_small_cnn, Y_test_small_raw, x_single_cnn, Y_test_small_onehot = test_sets_cnn
-train_imgs, val_imgs, test_imgs, n = dataset_inputs
+# datasets
+X_test_small_cnn, Y_test_small_raw = test_sets_cnn
+load_path = f'weights\weights_cnn\e8\_468.75upe_adam_batchsize-64_train-30000imgs.npz'
 
-#set model type
-test_model = CNN()
-dashboard = DashboardTest(test_model)
+# model 
+model = CNN_BN
 
-#load model weights
-test_model.load(f'weights\weights_cnn\e8\_844.0bpe_lr-0.003_sgd_t-54016_v-5984.npz')
+# load model weights
+model.load(load_path)
 
-#validate for accuracy on stored weights
-acc = test_model.validate(X_test_small_cnn, Y_test_small_onehot)
-print('test set accuracy:', acc[1])
+# validate for accuracy on stored weights
+acc, logits = test_model(model, X_test_small_cnn, Y_test_small_raw)
+print('Test set accuracy:', acc)
 
-#plot confusion and per class accuracy
-dashboard.plot_test_confusion(X_test_small_cnn, Y_test_small_raw)
+# predictions for confusion matrix
+preds = np.argmax(logits, axis=1)
 
-#print out features maps of digit {n}
-print(f'feature map guess:{test_model.predict(x_single_cnn)}-{n}')
-dashboard.plot_test_feature_maps(x_single_cnn)
+# visualize accuracy via confusion matrix
+conmat = confusion_matrix(Y_test_small_raw, preds)
+print(f"confusion matrix:\n{conmat}")

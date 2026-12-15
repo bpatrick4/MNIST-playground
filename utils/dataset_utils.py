@@ -2,9 +2,9 @@ from utils.mnist_utils import Mnist
 import random
 
 #set dataset inputs
-num_of_train_imgs = 2000 # 54000/60000
-num_of_val_imgs = 1000 # 6000/60000
-num_of_test_imgs = 1000 # 1000/10000
+num_of_train_imgs = 128 # 54000/60000
+num_of_val_imgs = 256 # 6000/60000
+num_of_test_imgs = 100 # 1000/10000
 n =  random.randint(0,9999)
 #n = 4443
 
@@ -49,7 +49,7 @@ train_sets_cnn = [X_train_cnn, Y_train_onehot, X_val_cnn1, Y_val_onehot1]
 train_sets_mlp = [X_train, X_val_raw, Y_train_onehot, Y_val_onehot]
 
 #testing sets
-test_sets_cnn = [X_test_small_cnn, Y_test_small_raw, x_single_cnn, Y_test_small_onehot]
-test_sets_mlp = [X_test_raw, Y_test_raw, x_single_raw, Y_test_onehot]
+test_sets_cnn = [X_test_small_cnn, Y_test_small_raw]
+test_sets_mlp = [X_test_raw, Y_test_raw]
 
 dataset_inputs = [num_of_train_imgs, num_of_val_imgs, num_of_test_imgs, n]

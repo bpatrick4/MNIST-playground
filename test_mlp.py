@@ -1,25 +1,24 @@
-from utils.dataset_utils import test_sets_mlp, dataset_inputs
-from models.models import MLP
-from dashboard.dashboard import DashboardTest
+import numpy as np
+from utils.dataset_utils import test_sets_mlp
+from models.models import test_model, confusion_matrix, MLP
 
-#set datasets
-X_test_raw, Y_test_raw, x_single_raw, Y_test_onehot = test_sets_mlp
-train_imgs, val_imgs, test_imgs, n = dataset_inputs
+# datasets
+X_test_raw, Y_test_raw = test_sets_mlp
+load_path = f'weights\weights_mlp\e8\_843.75upe_adam_batchsize-64_train-54000imgs.npz'
 
-#set model type
-test_model = MLP()
-dashboard = DashboardTest(test_model)
+# model 
+model = MLP
 
-#load model weights
-test_model.load(f'weights\weights_mlp\e16\sgd_batchsize-64.npz')
+# load model weights
+model.load(load_path)
 
-#validate for accuracy on stored weights
-acc = test_model.validate(X_test_raw, Y_test_onehot) 
-print('test set accuracy:', acc[1])
+# validate for accuracy on stored weights
+acc, logits = test_model(model, X_test_raw, Y_test_raw)
+print('Test set accuracy:', acc)
 
-#plot confusion and per class accuracy
-dashboard.plot_test_confusion(X_test_raw, Y_test_raw)
+# predictions for confusion matrix
+preds = np.argmax(logits, axis=1)
 
-#print out features maps of digit {n}
-print(f'feature map guess:{test_model.predict(x_single_raw)}-{n}')
-dashboard.plot_test_feature_maps(x_single_raw)
+# visualize accuracy via confusion matrix
+conmat = confusion_matrix(Y_test_raw, preds)
+print(f"confusion matrix:\n{conmat}")
