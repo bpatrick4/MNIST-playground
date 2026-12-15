@@ -12,7 +12,7 @@ train_imgs, val_imgs, _, _ = dataset_inputs
 # training inputs
 model = CNN_BN
 epochs = 2 ** 3         # range(2, 4)
-batch_size = 2 ** 4     # range(5, 9) number of images per update
+batch_size = 2 ** 6     # range(5, 9) number of images per update
 learning_rate = 0.003   # range(0.001, 0.010)
 
 updates_per_epoch = train_imgs / batch_size

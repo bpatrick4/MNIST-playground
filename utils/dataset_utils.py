@@ -2,8 +2,8 @@ from utils.mnist_utils import Mnist
 import random
 
 #set dataset inputs
-num_of_train_imgs = 128 # 54000/60000
-num_of_val_imgs = 256 # 6000/60000
+num_of_train_imgs = 30000 # 54000/60000
+num_of_val_imgs = 2048 # 6000/60000
 num_of_test_imgs = 100 # 1000/10000
 n =  random.randint(0,9999)
 #n = 4443

@@ -11,7 +11,7 @@ train_imgs, val_imgs, _, _ = dataset_inputs
 
 # training inputs
 model = MLP
-epochs = 2 ** 5         # range(2, 4)
+epochs = 2 ** 3         # range(2, 4)
 batch_size = 2 ** 6     # range(5, 9) number of images per update
 learning_rate = 0.003   # range(0.001, 0.010)
 
